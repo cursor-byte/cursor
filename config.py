@@ -98,13 +98,13 @@ def setup_config(translator=None):
                 'enabled_account_info': 'True'
             },
             'OAuth': {
-                'show_selection_alert': False,  # 默认不显示选择提示弹窗
-                'timeout': 120,
-                'max_attempts': 3
+                'show_selection_alert': 'False',  # 默认不显示选择提示弹窗
+                'timeout': '120',
+                'max_attempts': '3'
             },
             'Token': {
                 'refresh_server': 'https://token.cursorpro.com.cn',
-                'enable_refresh': True
+                'enable_refresh': 'True'
             },
             'Language': {
                 'current_language': '',  # Set by local system detection if empty

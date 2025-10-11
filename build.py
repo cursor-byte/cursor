@@ -87,10 +87,9 @@ def build():
         output_name = f"CursorFreeVIP_{version}_{os_type}"
         
         # Build command
-        build_command = f'pyinstaller --clean --noconfirm build.spec'
         output_path = os.path.join('dist', f'{output_name}{ext}')
         
-        os.system(build_command)
+        subprocess.run(['pyinstaller', '--clean', '--noconfirm', 'build.spec'], check=False)
         
         loading.stop()
 

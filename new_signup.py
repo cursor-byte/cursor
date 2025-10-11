@@ -8,7 +8,7 @@ import configparser
 from pathlib import Path
 import sys
 from config import get_config 
-from utils import get_default_browser_path as utils_get_default_browser_path
+from utils import get_default_browser_path as utils_get_default_browser_path, get_user_documents_path
 
 # Add global variable at the beginning of the file
 _translator = None
@@ -113,26 +113,6 @@ def fill_signup_form(page, first_name, last_name, email, config, translator=None
             print(f"Error filling form: {e}")
         return False
 
-def get_user_documents_path():
-    """Get user Documents folder path"""
-    if sys.platform == "win32":
-        try:
-            import winreg
-            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders") as key:
-                documents_path, _ = winreg.QueryValueEx(key, "Personal")
-                return documents_path
-        except Exception as e:
-            # fallback
-            return os.path.join(os.path.expanduser("~"), "Documents")
-    elif sys.platform == "darwin":
-        return os.path.join(os.path.expanduser("~"), "Documents")
-    else:  # Linux
-        # Get actual user's home directory
-        sudo_user = os.environ.get('SUDO_USER')
-        if sudo_user:
-            return os.path.join("/home", sudo_user, "Documents")
-        return os.path.join(os.path.expanduser("~"), "Documents")
-
 def get_random_wait_time(config, timing_type='page_load_wait'):
     """
     Get random wait time from config
@@ -226,7 +206,7 @@ def setup_driver(translator=None):
         else:
             print("Starting browser...")
         
-        # Record Chrome processes before launching
+            # Record Chrome processes before launching
         before_pids = []
         try:
             import psutil
@@ -238,7 +218,7 @@ def setup_driver(translator=None):
             }
             process_names = browser_process_names.get(browser_type, ['chrome'])
             before_pids = [p.pid for p in psutil.process_iter() if any(name in p.name().lower() for name in process_names)]
-        except:
+        except Exception:
             pass
             
         # Launch browser

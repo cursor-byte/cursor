@@ -8,12 +8,14 @@ import sqlite3
 import platform
 import re
 import tempfile
+import subprocess
 from colorama import Fore, Style, init
 from typing import Tuple
 import configparser
 import traceback
 from config import get_config
 import glob
+from utils import get_user_documents_path
 
 # Initialize colorama
 init()
@@ -28,25 +30,6 @@ EMOJI = {
     "RESET": "🔄",
     "WARNING": "⚠️",
 }
-
-def get_user_documents_path():
-     """Get user Documents folder path"""
-     if sys.platform == "win32":
-         try:
-             import winreg
-             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders") as key:
-                 documents_path, _ = winreg.QueryValueEx(key, "Personal")
-                 return documents_path
-         except Exception as e:
-             return os.path.join(os.path.expanduser("~"), "Documents")
-     elif sys.platform == "darwin":
-         return os.path.join(os.path.expanduser("~"), "Documents")
-     else:  # Linux
-         # Get actual user's home directory
-         sudo_user = os.environ.get('SUDO_USER')
-         if sudo_user:
-             return os.path.join("/home", sudo_user, "Documents")
-         return os.path.join(os.path.expanduser("~"), "Documents")
      
 
 def get_cursor_paths(translator=None) -> Tuple[str, str]:
@@ -717,9 +700,11 @@ class MachineIDResetter:
             uuid_file = "/var/root/Library/Preferences/SystemConfiguration/com.apple.platform.uuid.plist"
             if os.path.exists(uuid_file):
                 # Use sudo to execute plutil command
-                cmd = f'sudo plutil -replace "UUID" -string "{new_ids["telemetry.macMachineId"]}" "{uuid_file}"'
-                result = os.system(cmd)
-                if result == 0:
+                result = subprocess.run([
+                    'sudo', 'plutil', '-replace', 'UUID', '-string',
+                    new_ids["telemetry.macMachineId"], uuid_file
+                ], capture_output=True)
+                if result.returncode == 0:
                     print(f"{Fore.GREEN}{EMOJI['SUCCESS']} {self.translator.get('reset.macos_platform_uuid_updated')}{Style.RESET_ALL}")
                 else:
                     raise Exception(f"{Fore.RED}{EMOJI['ERROR']} {self.translator.get('reset.failed_to_execute_plutil_command')}{Style.RESET_ALL}")

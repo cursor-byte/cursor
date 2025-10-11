@@ -177,7 +177,7 @@ def get_token_from_sqlite(sqlite_path):
                 data = json.loads(value)
                 if isinstance(data, dict) and 'token' in data:
                     return data['token']
-            except:
+            except Exception:
                 continue
     except Exception as e:
         logger.error(f"get token from sqlite failed: {str(e)}")
@@ -333,9 +333,9 @@ def get_email_from_sqlite(sqlite_path):
                         # check if there's a cachedEmail field
                         if 'cachedEmail' in data:
                             return data['cachedEmail']
-                except:
+                except Exception:
                     pass
-            except:
+            except Exception:
                 continue
     except Exception as e:
         logger.error(f"get email from sqlite failed: {str(e)}")

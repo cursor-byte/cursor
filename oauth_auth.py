@@ -6,6 +6,7 @@ import random
 import webbrowser
 import sys
 import json
+import subprocess
 from DrissionPage import ChromiumPage, ChromiumOptions
 from cursor_auth import CursorAuth
 from utils import get_random_wait_time, get_default_browser_path
@@ -287,10 +288,10 @@ class OAuthHandler:
             # 根据平台关闭进程
             if os.name == 'nt':  # Windows
                 for proc in processes:
-                    os.system(f'taskkill /f /im {proc} >nul 2>&1')
+                    subprocess.run(['taskkill', '/f', '/im', proc], capture_output=True)
             else:  # Linux/Mac
                 for proc in processes:
-                    os.system(f'pkill -f {proc} >/dev/null 2>&1')
+                    subprocess.run(['pkill', '-f', proc], capture_output=True)
             
             time.sleep(1)  # Wait for processes to close
         except Exception as e:

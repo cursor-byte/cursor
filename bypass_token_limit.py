@@ -8,6 +8,7 @@ import configparser
 import sys
 from config import get_config
 from datetime import datetime
+from utils import get_user_documents_path
 
 # Initialize colorama
 init()
@@ -22,26 +23,6 @@ EMOJI = {
     "RESET": "🔄",
     "WARNING": "⚠️",
 }
-
-def get_user_documents_path():
-     """Get user Documents folder path"""
-     if sys.platform == "win32":
-         try:
-             import winreg
-             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders") as key:
-                 documents_path, _ = winreg.QueryValueEx(key, "Personal")
-                 return documents_path
-         except Exception as e:
-             # fallback
-             return os.path.join(os.path.expanduser("~"), "Documents")
-     elif sys.platform == "darwin":
-         return os.path.join(os.path.expanduser("~"), "Documents")
-     else:  # Linux
-         # Get actual user's home directory
-         sudo_user = os.environ.get('SUDO_USER')
-         if sudo_user:
-             return os.path.join("/home", sudo_user, "Documents")
-         return os.path.join(os.path.expanduser("~"), "Documents")
      
 
 def get_workbench_cursor_path(translator=None) -> str:

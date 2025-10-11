@@ -168,7 +168,7 @@ class Translator:
                     return 'ar'      # Arabic
                 case _:
                     return 'en'       # Default to English
-        except:
+        except Exception:
             return self._detect_unix_language()
     
     def _detect_unix_language(self):
@@ -236,7 +236,7 @@ class Translator:
                             return 'ar'
                         case _:
                             return 'en'
-        except:
+        except Exception:
             return 'en'
     
     def download_language_file(self, lang_code):
@@ -272,7 +272,6 @@ class Translator:
                                 with open(os.path.join(locales_dir, file), 'r', encoding='utf-8') as f:
                                     self.translations[lang_code] = json.load(f)
                                     loaded_languages.add(lang_code)
-                                    loaded_any = True
                             except (json.JSONDecodeError, UnicodeDecodeError) as e:
                                 print(f"{Fore.RED}{EMOJI['ERROR']} Error loading {file}: {e}{Style.RESET_ALL}")
                                 continue
