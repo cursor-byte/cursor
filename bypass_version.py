@@ -37,11 +37,7 @@ def get_product_json_path(translator=None):
         config.read(config_file)
     
     if system == "Windows":
-        localappdata = os.environ.get("LOCALAPPDATA")
-        if not localappdata:
-            raise OSError(translator.get('bypass.localappdata_not_found') if translator else "LOCALAPPDATA environment variable not found")
-        
-        product_json_path = os.path.join(localappdata, "Programs", "Cursor", "resources", "app", "product.json")
+        product_json_path = "C:/Program Files/cursor/resources/app/product.json"
         
         # Check if path exists in config
         if 'WindowsPaths' in config and 'cursor_path' in config['WindowsPaths']:
