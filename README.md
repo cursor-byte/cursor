@@ -1,5 +1,5 @@
 <div align="center" markdown="1">
-   <sup>Special thanks to:</sup>
+   <sup>Special thanks to: **Ali Armaghan**</sup>
    <br>
    <br>
    <a href="http://go.warp.dev/cursor-free-vip">
